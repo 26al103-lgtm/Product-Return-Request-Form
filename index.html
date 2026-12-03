@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Return Request Form</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <!-- Side panel: Flexbox child -->
+    <aside class="intro">
+      <h1>Return a product</h1>
+      <p>Tell us what went wrong and we'll sort it out. Most requests are reviewed within 2 business days.</p>
+      <ul class="steps">
+        <li>Fill in your order details</li>
+        <li>Choose a refund option</li>
+        <li>Get a return label by email</li>
+      </ul>
+    </aside>
+
+    <!-- Form -->
+    <form class="return-form" action="#" method="post">
+
+      <fieldset>
+        <legend>Customer details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="fullname">Full name</label>
+            <input type="text" id="fullname" name="fullname" placeholder="e.g. Priya Kumar"
+                   required minlength="3" maxlength="60" pattern="[A-Za-z\s.]+"
+                   title="Letters and spaces only">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number"
+                   required pattern="[6-9][0-9]{9}" title="Enter a valid 10-digit mobile number">
+          </div>
+          <div class="field">
+            <label for="address">Pickup address</label>
+            <textarea id="address" name="address" rows="2" placeholder="House no., street, city, PIN"
+                      required minlength="10"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Order details</legend>
+        <div class="grid">
+          <div class="field">
+            <label for="orderid">Order ID</label>
+            <input type="text" id="orderid" name="orderid" placeholder="ORD123456"
+                   required pattern="ORD[0-9]{6}" title="Format: ORD followed by 6 digits">
+          </div>
+          <div class="field">
+            <label for="product">Product name</label>
+            <input type="text" id="product" name="product" placeholder="e.g. Wireless headphones" required>
+          </div>
+          <div class="field">
+            <label for="purchasedate">Purchase date</label>
+            <input type="date" id="purchasedate" name="purchasedate" required>
+          </div>
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity" min="1" max="10" value="1" required>
+          </div>
+          <div class="field">
+            <label for="amount">Amount paid (₹)</label>
+            <input type="number" id="amount" name="amount" min="1" step="0.01" placeholder="1499.00" required>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="" disabled selected>Select a category</option>
+              <option>Electronics</option>
+              <option>Clothing</option>
+              <option>Home &amp; Kitchen</option>
+              <option>Books</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Reason for return</legend>
+        <div class="field">
+          <label for="reason">Main reason</label>
+          <select id="reason" name="reason" required>
+            <option value="" disabled selected>Select a reason</option>
+            <option>Damaged on arrival</option>
+            <option>Wrong item received</option>
+            <option>Not as described</option>
+            <option>Quality not satisfactory</option>
+            <option>No longer needed</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="label">Product condition</span>
+          <div class="options">
+            <label class="chip"><input type="radio" name="condition" value="unopened" required> Unopened</label>
+            <label class="chip"><input type="radio" name="condition" value="used"> Used</label>
+            <label class="chip"><input type="radio" name="condition" value="damaged"> Damaged</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">Preferred resolution</span>
+          <div class="options">
+            <label class="chip"><input type="radio" name="resolution" value="refund" required> Refund</label>
+            <label class="chip"><input type="radio" name="resolution" value="replacement"> Replacement</label>
+            <label class="chip"><input type="radio" name="resolution" value="credit"> Store credit</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="details">Describe the problem</label>
+          <textarea id="details" name="details" rows="4" maxlength="300"
+                    placeholder="Tell us what happened (max 300 characters)" required minlength="15"></textarea>
+        </div>
+
+        <div class="field">
+          <label for="photo">Upload a photo (optional)</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+        </div>
+      </fieldset>
+
+      <label class="agree">
+        <input type="checkbox" name="agree" required>
+        I confirm the information above is correct and I accept the return policy.
+      </label>
+
+      <div class="buttons">
+        <button type="reset" class="btn btn-reset">Reset</button>
+        <button type="submit" class="btn btn-submit">Submit request</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
